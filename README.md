@@ -1,53 +1,29 @@
-<h1 align="center">Hey <img src="https://raw.githubusercontent.com/SP-XD/SP-XD/refs/heads/main/images/Developer.gif" height="30px" width="30px"> I'm Siddhant</h1>
+<img src="assets/hero.svg" width="100%" alt="Siddhant: software developer and computer science student">
 
-<img src="https://i.pinimg.com/originals/42/b4/22/42b4229a9ec3145edaa895b2415dd720.gif" alt="Banner" width="100%" />
+I'm a computer science student. I write most of my code in **Python, Java and C**, and I build my public projects in **TypeScript and React**: software that runs on your own machine, in your own browser. I'm drawn to on-device machine learning, image processing, and interfaces made with care.
 
-## 📌 About Me
-- 💡 <em><em>✏️ A sentence about you and what you do.</em></em>
+### Exhibits
 
-## 📊 GitHub Stats & Trophies
-<p align="center">
-  <!-- <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=om280"><img src="https://www.gitskins.com/api/section/stats?username=om280&theme=github-dark&mode=dark" alt="om280's GitHub Stats" width="49%" /></a> -->
-  <img src="https://streak-stats.demolab.com/?user=om280&theme=nightowl&hide_border=true&cache_seconds=86400" alt="om280's GitHub Streak"  />
-</p>
+<a href="https://github.com/Om280/DeadDrop"><img src="assets/cards/deaddrop.svg" width="100%" alt="Exhibit A: DeadDrop"></a>
+Find any file by what's inside it, on your own computer. It searches documents, scans and pictures by words or by meaning, with on-device OCR and an optional local model that cites its sources. No account, no cloud.<br>
+<sub>Tauri 2 · React 19 · TypeScript · Node · SQLite FTS5 · ONNX &nbsp;—&nbsp; [repository](https://github.com/Om280/DeadDrop) · [download for Windows](https://github.com/Om280/DeadDrop/releases/latest)</sub>
 
-<!-- <p align="center">
-  <img src="https://www.gitskins.com/api/section/stack?username=om280&theme=github-dark&mode=dark" alt="Top Languages" />
-</p> -->
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/stats?username=om280&theme=github-dark&mode=dark" alt="Siddhant's GitHub Trophies" />
-</p>
-<p align="center">
-  <img height="280em" src="https://www.gitskins.com/api/section/heatmap?username=om280&theme=github-dark&mode=dark" alt="om280's Activity Graph" />
-</p>
+<a href="https://github.com/Om280/PixelLift"><img src="assets/cards/pixellift.svg" width="100%" alt="Exhibit B: PixelLift"></a>
+Background removal and AI upscaling that run entirely in the browser. It uses BiRefNet on WebGPU or WebAssembly and ESRGAN at up to 4×. Your images are never uploaded.<br>
+<sub>React · TypeScript · Vite · Tailwind CSS · TensorFlow.js · WebGPU &nbsp;—&nbsp; [repository](https://github.com/Om280/PixelLift) · [live demo](https://pixel-lift-kohl.vercel.app)</sub>
 
-## 🛠️ Languages & Tools
+<a href="https://github.com/Om280/prompthubV2"><img src="assets/cards/prompthub.svg" width="100%" alt="Exhibit C: PromptHub"></a>
+Turns a rough idea into a polished prompt for ChatGPT, Claude or Gemini. It asks only the follow-up questions that change the result, and your history stays in your browser.<br>
+<sub>Next.js · TypeScript · Supabase · Gemini API · IndexedDB &nbsp;—&nbsp; [repository](https://github.com/Om280/prompthubV2)</sub>
 
-> ## Programming Languages
-<p align="center">  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" width="48" height="48" style="margin: 4px;" /> </p>
+<sub>Also on file: [Reddit Video Farm](https://github.com/Om280/Reddit-Video-Farm), a Python CLI that turns Reddit posts into narrated vertical videos, and [Genshin Track](https://github.com/Om280/genshin-track), an offline build tracker.</sub>
 
-> ## Frontend
-<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React" width="48" height="48" style="margin: 4px;" /> <img src="https://cdn.worldvectorlogo.com/logos/nextjs-2.svg" alt="Next.js" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML5" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" alt="CSS3" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="Tailwind CSS" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain.svg" alt="Bootstrap" width="48" height="48" style="margin: 4px;" /></p>
+### Stack
 
-> ## Backend
-<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="Node.js" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg" alt="Express.js" width="48" height="48" style="margin: 4px;" /></p>
+<img src="assets/cards/arsenal.svg" width="100%" alt="Stack: Python, Java, C, TypeScript, JavaScript, React, Next.js, Tailwind CSS, Node.js, Tauri, Supabase, SQLite, FFmpeg, Git">
 
-> ## Database
-<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" alt="MySQL" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" alt="MongoDB" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" alt="Redis" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/sqlite/sqlite-icon.svg" alt="SQLite" width="48" height="48" style="margin: 4px;" /></p>
+### Activity
 
-> ## DevOps & Cloud
-<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="Docker" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/kubernetes/kubernetes-icon.svg" alt="Kubernetes" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/amazon_aws/amazon_aws-icon.svg" alt="AWS" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/google_cloud/google_cloud-icon.svg" alt="Google Cloud" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/microsoft_azure/microsoft_azure-icon.svg" alt="Azure" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/jenkins/jenkins-icon.svg" alt="Jenkins" width="48" height="48" style="margin: 4px;" /></p>
+<img src="assets/generated/activity.svg" width="100%" alt="Contribution graph for the past year with headline stats and languages">
 
-> ## Tools
-<p align="center"><img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/visualstudio_code/visualstudio_code-icon.svg" alt="VS Code" width="48" height="48" style="margin: 4px;" /> </p>
-
-## 🔗 Connect with Me
-<p align="center"><a href="https://www.linkedin.com/in/your-handle" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/LinkedIN.svg" alt="LinkedIN" width="40" height="40" style="margin: 0 8px;"/></a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jyotirmaybiswas.workspace@gmail.com&amp;su=Connecting%20with%20Siddhant" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/Gmail.svg" alt="Gmail" width="40" height="40" style="margin: 0 8px;"/></a></p>
-
-<div align="center">
-  <!---->
-</div>
-
-<p align="center"><sub>Siddhant</sub></p>
-
-<p align="center"><sub>Siddhant · <a href="https://www.gitskins.com/readme-generator?template=community-data-science-5h56">Data Science</a> template by <a href="https://www.gitskins.com/creators/Jyotirmay-ai">@Jyotirmay-ai</a> · generated with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=om280">GitSkins</a></sub></p>
+<sub>[github.com/Om280](https://github.com/Om280) &nbsp;·&nbsp; Clorinde theme, fan-made, not affiliated with HoYoverse.</sub>
