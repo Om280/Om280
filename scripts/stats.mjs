@@ -2,6 +2,7 @@
 // a language bar, all from public GitHub data. No dependencies.
 // Run: node scripts/stats.mjs            (GITHUB_TOKEN optional, raises the REST rate limit)
 //      node scripts/stats.mjs --data f   (render from a saved data.json instead of fetching)
+import { DEFS, frame } from './frame.mjs';
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -42,14 +43,14 @@ let longest = 0, run = 0;
 for (const d of days) { run = d.count ? run + 1 : 0; longest = Math.max(longest, run); }
 
 // ---------- layout ----------
-const W = 900, H = 330, PADX = 40;
+const W = 900, H = 416, PADX = 52;
 const C = { bg: '#0A0D18', line: '#232842', si: '#C5CDDF', ev: '#7772D9', az: '#759DDC' };
 const SERIF = `font-family="Georgia,'Times New Roman',Times,serif"`;
 const SANS = `font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"`;
 const fmt = n => n.toLocaleString('en-US');
 const first = new Date(days[0].date + 'T00:00:00Z').getUTCDay();
 const cols = Math.ceil((days.length + first) / 7);
-const P = (W - 2 * PADX) / cols, S = +(P - 3).toFixed(2), GY = 126;
+const P = (W - 2 * PADX) / cols, S = +(P - 3).toFixed(2), GY = 176;
 const cell = (col, row) => [PADX + col * P, GY + row * P];
 
 // ---------- animation timeline (one loop = T seconds) ----------
@@ -148,15 +149,15 @@ const ranked = Object.entries(bytes).sort((a, b) => b[1] - a[1]);
 const top = ranked.slice(0, 4), rest = ranked.slice(4).reduce((n, [, b]) => n + b, 0);
 if (rest) top.push(['Other', rest]);
 const lc = [C.ev, C.az, C.si, '#4E4A9E', '#2E3550'];
-const LY = H - 46;
+const LY = H - 92;
 let bx = PADX, bar = '', legend = '', lx = PADX;
 top.forEach(([lang, b], j) => {
   const w = (b / sum) * (W - 2 * PADX);
-  bar += `<rect x="${bx.toFixed(1)}" y="${LY}" width="${Math.max(w - 2, 1).toFixed(1)}" height="3" fill="${lc[j]}"/>`;
+  bar += `<rect x="${bx.toFixed(1)}" y="${LY}" width="${Math.max(w - 2, 1).toFixed(1)}" height="5" fill="${lc[j]}"/>`;
   bx += w;
   const text = `${lang} ${((b / sum) * 100).toFixed(1)}%`;
-  legend += `<circle cx="${lx + 3}" cy="${LY + 21}" r="3" fill="${lc[j]}"/><text x="${lx + 12}" y="${LY + 25}" ${SANS} font-size="11.5" fill="${C.si}" fill-opacity=".7">${text}</text>`;
-  lx += 12 + text.length * 6.6 + 22;
+  legend += `<circle cx="${lx + 3}" cy="${LY + 24}" r="4.5" fill="${lc[j]}"/><text x="${lx + 14}" y="${LY + 29}" ${SANS} font-size="15" fill="${C.si}" fill-opacity=".7">${text}</text>`;
+  lx += 12 + text.length * 8.2 + 22;
 });
 
 // ---------- month labels ----------
@@ -165,26 +166,25 @@ days.forEach((d, idx) => {
   const k = idx + first, col = Math.floor(k / 7), row = k % 7, m = +d.date.slice(5, 7) - 1;
   if ((row === 0 || idx === 0) && m !== lastMonth) {
     lastMonth = m;
-    if (col - lastCol >= 3) { lastCol = col; months += `<text x="${cell(col, 0)[0].toFixed(1)}" y="${GY - 10}" ${SANS} font-size="10.5" fill="${C.si}" fill-opacity=".45">${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m]}</text>`; }
+    if (col - lastCol >= 3) { lastCol = col; months += `<text x="${cell(col, 0)[0].toFixed(1)}" y="${GY - 10}" ${SANS} font-size="14" fill="${C.si}" fill-opacity=".7">${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m]}</text>`; }
   }
 });
 
 // ---------- headline stats ----------
-const stats = [[fmt(total), 'contributions this year'], [fmt(longest), 'day longest streak'], [fmt(data.repos), 'public repositories'], [fmt(data.stars), 'stars']];
+const stats = [[fmt(total), 'contributions this year'], [fmt(longest), 'days, longest streak'], [fmt(data.repos), 'public repositories'], [fmt(data.stars), 'stars']];
 let sx = PADX, head = '';
 for (const [v, k] of stats) {
-  head += `<text x="${sx}" y="72" ${SERIF} font-size="30" fill="${C.si}">${v}</text><text x="${sx}" y="92" ${SANS} font-size="11.5" fill="${C.si}" fill-opacity=".5">${k}</text>`;
-  sx += Math.max(v.length * 17 + 24, k.length * 6.4 + 34);
+  head += `<text x="${sx}" y="90" ${SERIF} font-size="50" fill="${C.si}">${v}</text><text x="${sx}" y="118" ${SANS} font-size="16" fill="${C.si}" fill-opacity=".75">${k}</text>`;
+  sx += k.length * 8 + 44;
 }
 
 const label = `${USER}: ${fmt(total)} contributions in the past year, longest streak ${longest} days, ${data.repos} public repositories, ${data.stars} stars. Languages: ${top.map(([l, b]) => `${l} ${((b / sum) * 100).toFixed(1)}%`).join(', ')}.`;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${label}"><title>${label}</title>
-<defs><filter id="glow" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<defs>${DEFS}<filter id="glow" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <linearGradient id="cutA" x1="0" x2="1"><stop offset="0" stop-color="${C.ev}" stop-opacity="0"/><stop offset=".55" stop-color="#F2F1FF"/><stop offset="1" stop-color="${C.ev}" stop-opacity="0"/></linearGradient>
 <linearGradient id="cutB" x1="1" x2="0"><stop offset="0" stop-color="${C.az}" stop-opacity="0"/><stop offset=".55" stop-color="#E6EEFF"/><stop offset="1" stop-color="${C.az}" stop-opacity="0"/></linearGradient></defs>
 <style>${css}</style>
-<rect width="${W}" height="${H}" fill="${C.bg}"/>
-<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" fill="none" stroke="${C.line}"/>
+${frame(W, H)}
 ${head}
 ${months}
 ${rects}

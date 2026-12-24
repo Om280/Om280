@@ -30,13 +30,13 @@ The builder's form fields (name, description, category list, theme list) are beh
 | --- | --- | --- | --- |
 | 1 | — | Hero | Name and one plain line, nothing else |
 | 2 | — | About / intro | Two or three sentences |
-| 3 | Exhibits | Projects | Three pinned repositories, text-first |
+| 3 | Projects | Projects | Three pinned repositories, text-first |
 | 4 | Stack | Tech stack | One row of icons |
 | 5 | Activity | Stats + Contribution heatmap | One block |
 
 ## Adding a future project
 
-1. In `scripts/cards.mjs`, add a line to `cards`, e.g. `['D', 'MyApp', 'What it is']`. To change the stack box, edit `tools` and `groups` (icons come from `assets/icons/<slug>.svg`, from simple-icons).
+1. In `scripts/cards.mjs`, add a line to `cards`, e.g. `['D', 'MyApp', 'What it is', 'search']`. The last value picks the animated scene (`castle`, `palette` or `search`); add a function to `SCENES` for a new one. To change the stack box, edit `tools` (icons come from `assets/icons/<slug>.svg`, from simple-icons).
 2. Run `node scripts/cards.mjs`. It writes `assets/cards/myapp.svg`.
 3. In `README.md`, copy one exhibit block (card link, two-line description, stack line) and point it at the new card and repository.
 4. The Activity graph needs nothing: the daily workflow picks up new repositories, stars and languages on its own.
